@@ -1,0 +1,26 @@
+name: Package
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.2
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm build:demo
+      - name: Install and test the packed component outside the checkout
+        run: bash .github/test-package.sh

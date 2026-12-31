@@ -1,7 +1,7 @@
 {
   "name": "scroll-slides",
   "description": "Lightweight Vue 3 component for smooth, scroll-driven slide transitions",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "type": "module",
   "types": "./dist/index.d.ts",
   "files": [
@@ -9,6 +9,15 @@
   ],
   "main": "./dist/scroll-slides.umd.cjs",
   "module": "./dist/scroll-slides.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/scroll-slides.js",
+      "require": "./dist/scroll-slides.umd.cjs",
+      "default": "./dist/scroll-slides.js"
+    },
+    "./*": "./*"
+  },
   "author": {
     "name": "agoudbg",
     "email": "agoudbg@gmail.com",
@@ -24,7 +33,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "scroll-slides": "link:..\\..\\..\\AppData\\Local\\pnpm\\global\\5\\node_modules\\scroll-slides",
     "vue": "^3.5.26"
   },
   "devDependencies": {
@@ -34,10 +42,5 @@
     "typescript": "~5.7.3",
     "vite": "^6.4.1",
     "vue-tsc": "^2.2.12"
-  },
-  "pnpm": {
-    "overrides": {
-      "scroll-slides": "link:../../../AppData/Local/pnpm/global/5/node_modules/scroll-slides"
-    }
   }
 }
