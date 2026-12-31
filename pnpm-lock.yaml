@@ -4,16 +4,10 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  scroll-slides: link:../../../AppData/Local/pnpm/global/5/node_modules/scroll-slides
-
 importers:
 
   .:
     dependencies:
-      scroll-slides:
-        specifier: link:..\..\..\AppData\Local\pnpm\global\5\node_modules\scroll-slides
-        version: link:../../../AppData/Local/pnpm/global/5/node_modules/scroll-slides
       vue:
         specifier: ^3.5.26
         version: 3.5.26(typescript@5.7.3)
